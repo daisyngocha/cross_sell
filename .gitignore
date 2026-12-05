@@ -1,21 +1,20 @@
-# Dữ liệu: không commit (license của dataset Kaggle chưa rõ)
-data/**
-!data/**/
-!data/**/.gitkeep
-models/**
-!models/.gitkeep
+# Dữ liệu: không nộp, không commit (tải từ Kaggle theo hướng dẫn trong README)
+data/*
+!data/.gitkeep
 
 # Kaggle credentials
 kaggle.json
 .env
 
-# Python
+# Python / Jupyter
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 .ipynb_checkpoints/
-*.egg-info/
+
+# Office lock files
+~$*
 
 # OS / IDE
 .DS_Store

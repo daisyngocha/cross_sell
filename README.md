@@ -47,7 +47,7 @@ Nguồn: Kaggle – [Health Insurance Cross Sell Prediction](https://www.kaggle.
 | `Vintage` | Số ngày gắn bó với công ty | Số |
 | `Response` | Quan tâm BH xe (0/1) | Mục tiêu |
 
-**Dữ liệu không được commit vào repo** vì giấy phép của dataset trên Kaggle chưa rõ ràng. Mỗi người tự tải về bằng script dưới đây.
+**Dữ liệu không được commit vào repo** (giấy phép dataset chưa rõ, đề bài cũng không yêu cầu nộp). Chỉ dùng `train.csv`; `test.csv` không có nhãn nên không dùng.
 
 ## 4. Cài đặt và tải dữ liệu
 
@@ -55,30 +55,33 @@ Nguồn: Kaggle – [Health Insurance Cross Sell Prediction](https://www.kaggle.
 python -m venv .venv
 # Windows: .venv\Scripts\activate   |   Linux/Mac: source .venv/bin/activate
 pip install -r requirements.txt
-
-# Cần Kaggle API token: kaggle.com/settings -> API -> Create New Token,
-# đặt file kaggle.json vào ~/.kaggle/ (Windows: C:\Users\<user>\.kaggle\)
-python scripts/download_data.py
 ```
 
-Nếu không dùng Kaggle API: tải zip thủ công từ link ở mục 3, giải nén `train.csv`, `test.csv` vào `data/raw/`, rồi chạy lại script để kiểm tra cột.
+Tải dữ liệu, một trong hai cách:
+- Thủ công: đăng nhập Kaggle, tải zip ở link mục 3, giải nén `train.csv` vào `data/`.
+- Kaggle CLI (cần `pip install kaggle` và `kaggle.json`): `kaggle datasets download -d anmolkumar/health-insurance-cross-sell-prediction -p data --unzip`
+
+Mỗi notebook đọc `data/train.csv` và ghi link tải ở phần đầu.
 
 ## 5. Cấu trúc thư mục
 
+Theo yêu cầu trong đề bài:
+
 ```
 cross_sell/
-├── data/
-│   ├── raw/         # dữ liệu gốc từ Kaggle (không commit)
-│   ├── interim/     # dữ liệu trung gian
-│   └── processed/   # dữ liệu đã xử lý cho mô hình
-├── notebooks/       # EDA, thử nghiệm (đặt tên 01_eda.ipynb, 02_baseline.ipynb, ...)
-├── src/             # code tái sử dụng: config, đọc dữ liệu, feature, train, evaluate
-├── scripts/         # script chạy dòng lệnh (download_data.py, ...)
-├── models/          # model đã train (không commit)
-├── reports/         # báo cáo, slide
-│   └── figures/     # hình vẽ dùng trong báo cáo
-└── requirements.txt
+├── data/train.csv           # không nộp, ghi link tải trong notebook
+├── 01_naive_bayes.ipynb
+├── 02_random_forest.ipynb
+├── 03_mlp.ipynb
+├── results/metrics.csv      # mỗi notebook ghi một dòng kết quả
+├── slide.pptx
+├── requirements.txt
+└── README.md
 ```
+
+`results/metrics.csv` có các cột `model, f1, precision, recall, threshold, train_time_s` (F1/Precision/Recall của lớp 1 trên tập test, ngưỡng đã chọn, thời gian huấn luyện tính bằng giây). Mỗi notebook thêm hoặc ghi đè dòng của mô hình mình.
+
+Sản phẩm nộp: 3 notebook đã Restart & Run All, lưu kèm output, và slide khoảng 10–12 trang.
 
 ## 6. Kế hoạch thực hiện
 
