@@ -1,0 +1,24 @@
+# Dữ liệu: không commit (license của dataset Kaggle chưa rõ)
+data/**
+!data/**/
+!data/**/.gitkeep
+models/**
+!models/.gitkeep
+
+# Kaggle credentials
+kaggle.json
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
