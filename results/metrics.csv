@@ -1,1 +1,1 @@
-model,f1,precision,recall,threshold,train_time_s
+model,f1,precision,recall,roc_auc,pr_auc,threshold,train_time_s

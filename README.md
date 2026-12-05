@@ -79,7 +79,7 @@ cross_sell/
 └── README.md
 ```
 
-`results/metrics.csv` có các cột `model, f1, precision, recall, threshold, train_time_s` (F1/Precision/Recall của lớp 1 trên tập test, ngưỡng đã chọn, thời gian huấn luyện tính bằng giây). Mỗi notebook thêm hoặc ghi đè dòng của mô hình mình.
+`results/metrics.csv` có các cột `model, f1, precision, recall, roc_auc, pr_auc, threshold, train_time_s` (F1/Precision/Recall của lớp 1 tại ngưỡng đã chọn và ROC-AUC/PR-AUC trên tập test, ngưỡng đã chọn, thời gian huấn luyện tính bằng giây). F1 lớp 1 là metric chính để chọn mô hình; ROC-AUC, PR-AUC là metric phụ. Mỗi notebook thêm hoặc ghi đè dòng của mô hình mình.
 
 Sản phẩm nộp: 3 notebook đã Restart & Run All, lưu kèm output, và slide khoảng 10–12 trang.
 
