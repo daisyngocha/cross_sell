@@ -96,6 +96,21 @@ So sánh 3 thuật toán thuộc 3 họ khác nhau, mỗi thuật toán một no
 
 Luồng chung mỗi notebook: EDA → làm sạch (cắt trần `Annual_Premium` ở p99, bỏ `id`, `Driving_License`) → tiền xử lý trong `Pipeline` (fit chỉ trên train) → `GridSearchCV` 5-fold phân tầng, `scoring='f1'` → đánh giá trên test (ma trận nhầm lẫn, P/R/F1 lớp 1, so với mốc "luôn đoán 0") → chọn ngưỡng tối ưu F1 → 2–3 nhận định nghiệp vụ cho telesales.
 
-## 7. Thành viên
+## 7. Kết quả (Kaggle, 05/12/2026)
+
+Tập test 76.168 dòng (20%, phân tầng, lớp 1 = 12,26%). Ngưỡng của mỗi mô hình chọn để tối ưu F1 trên tập validation tách từ train.
+
+| Mô hình | F1 lớp 1 | Precision | Recall | ROC-AUC | PR-AUC | Ngưỡng | Huấn luyện (s) |
+|---|---|---|---|---|---|---|---|
+| Naive Bayes (CategoricalNB) | 0,428 | 0,286 | **0,857** | 0,830 | 0,313 | 0,670 | **0,1** |
+| Random Forest | 0,448 | **0,332** | 0,689 | **0,853** | **0,358** | 0,690 | 43,2 |
+| MLP | **0,453** | 0,318 | 0,784 | 0,851 | 0,349 | 0,689 | 4,5 |
+
+Lift khi gọi top 30% danh sách theo điểm mô hình: NB thu được 72,8% khách quan tâm, RF 78,2%, MLP 78,0%.
+
+- MLP có F1 cao nhất nhưng chỉ hơn RF 0,005, nằm trong độ dao động giữa các fold CV (0,003–0,008); RF xếp hạng tốt nhất (ROC-AUC, PR-AUC, lift top 10%). NB là baseline: nhanh nhất, Recall cao nhất, F1 thấp nhất.
+- Cả 3 mô hình đồng thuận về biến quan trọng: `Previously_Insured`, `Vehicle_Damage`, `Policy_Sales_Channel`, `Age`, `Vehicle_Age`; `Vintage`, `Annual_Premium`, `Gender` gần như không đóng góp.
+
+## 8. Thành viên
 
 _(điền tên thành viên nhóm)_
