@@ -70,6 +70,7 @@ Theo yêu cầu trong đề bài:
 ```
 cross_sell/
 ├── data/train.csv           # không nộp, ghi link tải trong notebook
+├── 00_eda.ipynb             # EDA + kiểm tra chất lượng dữ liệu (độc lập, chạy được trên Kaggle)
 ├── 01_naive_bayes.ipynb
 ├── 02_random_forest.ipynb
 ├── 03_mlp.ipynb
